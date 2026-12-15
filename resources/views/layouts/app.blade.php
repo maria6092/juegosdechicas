@@ -51,17 +51,6 @@
       <p>Juegos de chicas.com</p>
     </footer>
   </div>
-  <script>
-  document.querySelectorAll('.desc-texto').forEach(function (el) {
-    function alternar() {
-      var abierta = el.classList.toggle('abierta');
-      el.setAttribute('aria-expanded', abierta);
-    }
-    el.addEventListener('click', alternar);
-    el.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alternar(); }
-    });
-  });
-</script>
+  <script src="{{ asset('js/app.js') }}"></script>
 </body>
 </html>

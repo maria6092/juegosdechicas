@@ -23,7 +23,7 @@ class VideojuegoRequest extends FormRequest
             ],
             'genero' => ['required', Rule::in(Videojuego::GENEROS)],
             'descripcion' => ['required', 'string', 'max:1000'],
-            'precio' => ['required', 'numeric', 'min:0', 'max:999.99'],
+            'precio' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:999.99'],
             'max_usuarios' => ['required', 'integer', 'min:1', 'max:1000000'],
             'tipo' => ['required', Rule::in(Videojuego::TIPOS)],
         ];
@@ -37,6 +37,7 @@ class VideojuegoRequest extends FormRequest
             'nombre.max' => 'El nombre puede tener 100 caracteres como máximo.',
             'descripcion.max' => 'La descripción puede tener 1000 caracteres como máximo.',
             'precio.numeric' => 'El precio debe ser un número (usa punto para los decimales).',
+            'precio.decimal' => 'El precio admite como máximo dos decimales.',
             'precio.min' => 'El precio no puede ser negativo.',
             'precio.max' => 'El precio máximo permitido es 999,99.',
             'max_usuarios.integer' => 'Escribe un número entero de usuarios.',

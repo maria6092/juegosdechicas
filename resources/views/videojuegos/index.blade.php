@@ -13,8 +13,8 @@
 
     <div class="barra-herramientas">
       <form method="GET" action="{{ route('videojuegos.index') }}">
-        <input type="text" name="buscar" value="{{ $buscar }}" placeholder="Buscar por nombre...">
-        <select name="tipo">
+        <input type="text" name="buscar" aria-label="Buscar por nombre" value="{{ $buscar }}" placeholder="Buscar por nombre...">
+        <select name="tipo" aria-label="Tipo">
           <option value="">Todos los tipos</option>
           @foreach (\App\Models\Videojuego::TIPOS as $t)
             <option value="{{ $t }}" @selected($tipo === $t)>{{ ucfirst($t) }}</option>
@@ -57,7 +57,7 @@
                   <div class="acciones">
                     <a href="{{ route('videojuegos.edit', $v) }}" class="boton-peq boton-sec">Editar</a>
                     <form method="POST" action="{{ route('videojuegos.destroy', $v) }}"
-                          onsubmit="return confirm('¿Eliminar «{{ addslashes($v->nombre) }}»? Esta acción no se puede deshacer.');">
+                          data-confirmar="¿Eliminar «{{ $v->nombre }}»? Esta acción no se puede deshacer.">
                       @csrf
                       @method('DELETE')
                       <button type="submit" class="boton-peq boton-peligro">Eliminar</button>
